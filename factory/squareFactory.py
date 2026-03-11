@@ -2,5 +2,9 @@ from factory.shapeFactory import ShapeFactory
 from models.square import Square
 
 class SquareFactory(ShapeFactory):
-    def create_shape(self, x, y, side):
+    def create_shape(self, x, y, side) -> Square:
+        if side <= 0:
+            print("Side length must be positive.")
+            return None
+        
         return Square(x, y, side)
